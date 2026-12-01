@@ -106,36 +106,29 @@ final class Autoloader
                 $className[$lastIdx] = preg_replace('/Router$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1));
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . ROUTER_PHP;
-            }
-
-            if ($lastIdx > 0 && preg_match('/Interface$/', $className[$lastIdx])) {
+            } else if ($lastIdx > 0 && preg_match('/Interface$/', $className[$lastIdx])) {
                 $className[$lastIdx] = preg_replace('/Interface$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1)) . '/' . $className[$lastIdx];
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . INTERFACE_PHP;
-            }
-
-            if ($lastIdx > 0 && preg_match('/Controller$/', $className[$lastIdx])) {
+            } else if ($lastIdx > 0 && preg_match('/Controller$/', $className[$lastIdx])) {
                 $className[$lastIdx] = preg_replace('/Controller$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1)) . '/' . $className[$lastIdx];
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . CONTROLLER_PHP;
-            }
-
-            if ($lastIdx > 0 && preg_match('/Service$/', $className[$lastIdx])) {
+            } else if ($lastIdx > 0 && preg_match('/Service$/', $className[$lastIdx])) {
                 $className[$lastIdx] = preg_replace('/Service$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1)) . '/' . $className[$lastIdx];
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . SERVICE_PHP;
-            }
-
-            if ($lastIdx > 0 && preg_match('/Repository$/', $className[$lastIdx])) {
+            } else if ($lastIdx > 0 && preg_match('/Repository$/', $className[$lastIdx])) {
                 $className[$lastIdx] = preg_replace('/Repository$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1)) . '/' . $className[$lastIdx];
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . REPOSITORY_PHP;
-            }
-
-            if ($lastIdx > 0 && preg_match('/Model$/', $className[$lastIdx])) {
+            } else if ($lastIdx > 0 && preg_match('/Model$/', $className[$lastIdx])) {
                 $className[$lastIdx] = preg_replace('/Model$/', '', $className[$lastIdx]);
                 $relativeClass = implode('/', array_slice($className, 1)) . '/' . $className[$lastIdx];
                 $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . MODEL_PHP;
+            } else {
+                $relativeClass = implode('/', array_slice($className, 1));
+                $file = PATH_MODULES . str_replace(["\\", "/"], DS, $relativeClass) . CLASS_PHP;
             }
         }
 
